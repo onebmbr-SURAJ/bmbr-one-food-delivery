@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Restaurants, menus and prices live in `src/lib/data.ts`; order totals are always priced on the server from it (`priceOrder`), never trusted from the browser. Why: guests order without an account.
+- Orders are written only by the public `placeOrder` server function with the admin client; the `orders` table has no anon access and is readable only by `admin` in `user_roles`. Why: customer phone numbers and addresses are private.
+- The cart is browser-only state (`src/components/cart-context.tsx`) holding one restaurant's items. Why: no customer accounts.
