@@ -41,6 +41,14 @@ function Checkout() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [placed, setPlaced] = useState<Placed | null>(null);
 
+  const clearError = (field: keyof FieldErrors) =>
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+
   const submitOrder = useServerFn(placeOrder);
   const mutation = useMutation({ mutationFn: submitOrder });
 
@@ -237,7 +245,10 @@ function Checkout() {
                 <Input
                   id="name"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    clearError("name");
+                  }}
                   autoComplete="name"
                   maxLength={80}
                   placeholder="e.g. Asha Rao"
@@ -261,7 +272,10 @@ function Checkout() {
                   <Input
                     id="phone"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                    onChange={(e) => {
+                    setPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
+                    clearError("phone");
+                  }}
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel-national"
@@ -283,7 +297,10 @@ function Checkout() {
                 <Textarea
                   id="address"
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                    clearError("address");
+                  }}
                   autoComplete="street-address"
                   maxLength={300}
                   rows={3}

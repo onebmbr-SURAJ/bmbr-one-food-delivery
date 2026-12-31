@@ -80,14 +80,14 @@ function Home() {
                 className="h-auto w-auto max-w-full gap-1.5 rounded-full border-0 bg-primary-soft px-3 py-1.5 text-left shadow-none"
               >
                 <MapPin className="size-4 shrink-0 text-primary" />
-                <span className="min-w-0 leading-tight">
-                  <span className="block text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <div className="min-w-0 leading-tight">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                     Deliver to
-                  </span>
-                  <span className="block truncate text-xs font-bold text-foreground">
+                  </div>
+                  <div className="truncate text-xs font-bold text-foreground">
                     <SelectValue />
-                  </span>
-                </span>
+                  </div>
+                </div>
               </SelectTrigger>
               <SelectContent align="end">
                 {LOCATIONS.map((loc) => (
